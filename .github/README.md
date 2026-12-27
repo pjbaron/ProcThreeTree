@@ -1,4 +1,5 @@
 # Forest demo
+[YouTube video](https://www.youtube.com/watch?v=J7Ou4uhaYaA&list=PLXY4hbJ_UnvDpOG_K9x88SdssDpdVIiAQ)
 
 An endless forest you can fly over or walk through, made with TreeGen trees. It tests how well levels of detail hide their changes.
 
