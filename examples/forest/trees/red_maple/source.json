@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "Red Maple",
+  "seed": 11
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 109852,
+ "woodTriangles": 50144,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.4717033419167444,
+   "wood": 26862,
+   "leaf": 47624
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.34882253644707417,
+   "wood": 22822,
+   "leaf": 27620
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.25000284141746704,
+   "wood": 19752,
+   "leaf": 15760
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.16819251025878584,
+   "wood": 10916,
+   "leaf": 12180
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.06915007277734668,
+   "wood": 8802,
+   "leaf": 6836
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.029880476349489805,
+   "wood": 6648,
+   "leaf": 3964
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.029287995741159843,
+   "wood": 3258,
+   "leaf": 3912
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.02234265297093574,
+   "wood": 1582,
+   "leaf": 3282
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.010181760848381157,
+   "wood": 1326,
+   "leaf": 1968
+  }
+ ]
+}

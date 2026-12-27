@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "Silver Birch",
+  "seed": 11
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 189644,
+ "woodTriangles": 92848,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.4636464501148916,
+   "wood": 52010,
+   "leaf": 76352
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.3485085494793012,
+   "wood": 47228,
+   "leaf": 39784
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.21994334055132264,
+   "wood": 35348,
+   "leaf": 23514
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.11234703700989394,
+   "wood": 24784,
+   "leaf": 15194
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.06249625756676009,
+   "wood": 16156,
+   "leaf": 10380
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.03515443700229078,
+   "wood": 9090,
+   "leaf": 7142
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.029579159137474782,
+   "wood": 6036,
+   "leaf": 6384
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.02902441484876553,
+   "wood": 2106,
+   "leaf": 6308
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.014542630525071766,
+   "wood": 1656,
+   "leaf": 4024
+  }
+ ]
+}

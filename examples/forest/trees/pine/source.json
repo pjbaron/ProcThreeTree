@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "Scots Pine",
+  "seed": 7
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 144416,
+ "woodTriangles": 62656,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.459669757735635,
+   "wood": 33844,
+   "leaf": 64132
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.3487776638524199,
+   "wood": 29108,
+   "leaf": 37226
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.25000284141746704,
+   "wood": 25464,
+   "leaf": 21582
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.16569755335102454,
+   "wood": 13828,
+   "leaf": 16520
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.06626930700749156,
+   "wood": 11478,
+   "leaf": 9106
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.029849157689348097,
+   "wood": 8532,
+   "leaf": 5424
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.029270617361060722,
+   "wood": 4092,
+   "leaf": 5354
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.021947336386361763,
+   "wood": 1956,
+   "leaf": 4440
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.009847103658094889,
+   "wood": 1692,
+   "leaf": 2636
+  }
+ ]
+}

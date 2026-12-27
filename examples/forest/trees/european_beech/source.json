@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "European Beech",
+  "seed": 11
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 176908,
+ "woodTriangles": 60576,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.43277172878383635,
+   "wood": 31890,
+   "leaf": 87744
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.3487776638524199,
+   "wood": 28096,
+   "leaf": 52964
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.25000284141746704,
+   "wood": 24552,
+   "leaf": 30710
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.16945404129505454,
+   "wood": 13398,
+   "leaf": 23850
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.07370771707506574,
+   "wood": 11366,
+   "leaf": 13886
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.030031263944803127,
+   "wood": 9318,
+   "leaf": 7748
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.029270617361060722,
+   "wood": 3948,
+   "leaf": 7620
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.020802860669005652,
+   "wood": 1728,
+   "leaf": 6104
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.009523446081399822,
+   "wood": 1632,
+   "leaf": 3674
+  }
+ ]
+}

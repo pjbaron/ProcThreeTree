@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "Norway Spruce",
+  "seed": 11
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 152018,
+ "woodTriangles": 89538,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.5275966692887534,
+   "wood": 49242,
+   "leaf": 53604
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.3489122989566098,
+   "wood": 39954,
+   "leaf": 29822
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.25000284141746704,
+   "wood": 34416,
+   "leaf": 16494
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.17359946315812297,
+   "wood": 18912,
+   "leaf": 13014
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.06250318335960939,
+   "wood": 15328,
+   "leaf": 6700
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.02978661881285509,
+   "wood": 10524,
+   "leaf": 4142
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.0292793052617692,
+   "wood": 5838,
+   "leaf": 4096
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.023017400437653494,
+   "wood": 3226,
+   "leaf": 3500
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.007880358235265868,
+   "wood": 2820,
+   "leaf": 1744
+  }
+ ]
+}

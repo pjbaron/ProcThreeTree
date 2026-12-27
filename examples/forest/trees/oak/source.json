@@ -1,0 +1,99 @@
+{
+ "recipe": {
+  "species": "English Oak",
+  "seed": 7
+ },
+ "attributes": [
+  {
+   "name": "position",
+   "size": 3
+  },
+  {
+   "name": "normal",
+   "size": 3
+  },
+  {
+   "name": "color",
+   "size": 3
+  },
+  {
+   "name": "uv",
+   "size": 2
+  },
+  {
+   "name": "joint",
+   "size": 3
+  },
+  {
+   "name": "youngSkin",
+   "size": 1
+  }
+ ],
+ "triangles": 215508,
+ "woodTriangles": 63248,
+ "tiers": [
+  {
+   "tier": 1,
+   "percent": 67.73158683865648,
+   "factor": 0.4181141390540293,
+   "wood": 33818,
+   "leaf": 112296
+  },
+  {
+   "tier": 2,
+   "percent": 45.87567855682464,
+   "factor": 0.34871036578349146,
+   "wood": 31054,
+   "leaf": 67624
+  },
+  {
+   "tier": 3,
+   "percent": 31.072325059538592,
+   "factor": 0.25000284141746704,
+   "wood": 27816,
+   "leaf": 40192
+  },
+  {
+   "tier": 4,
+   "percent": 21.045778830491,
+   "factor": 0.16492549522942218,
+   "wood": 14606,
+   "leaf": 30672
+  },
+  {
+   "tier": 5,
+   "percent": 14.25463996444559,
+   "factor": 0.07063708157468522,
+   "wood": 13034,
+   "leaf": 17676
+  },
+  {
+   "tier": 6,
+   "percent": 9.654893846056298,
+   "factor": 0.029943212285774273,
+   "wood": 10698,
+   "leaf": 10118
+  },
+  {
+   "tier": 7,
+   "percent": 6.539412809521722,
+   "factor": 0.029253249292629832,
+   "wood": 4116,
+   "leaf": 9966
+  },
+  {
+   "tier": 8,
+   "percent": 4.429248065819431,
+   "factor": 0.020802860669005652,
+   "wood": 1548,
+   "leaf": 7986
+  },
+  {
+   "tier": 9,
+   "percent": 3,
+   "factor": 0.010181760848381157,
+   "wood": 1452,
+   "leaf": 5018
+  }
+ ]
+}

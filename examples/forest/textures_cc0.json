@@ -1,0 +1,102 @@
+{
+ "folder": "downloads",
+ "ground": {
+  "needles": {
+   "albedo": "forrest_ground_03_Diffuse.jpg",
+   "normal": "forrest_ground_03_nor_gl.jpg",
+   "ao": "forrest_ground_03_AO.jpg",
+   "height": "forrest_ground_03_Displacement.jpg",
+   "green": "up",
+   "credit": "Forest Ground 03, Poly Haven, CC0, https://polyhaven.com/a/forrest_ground_03",
+   "tint": [
+    0.9,
+    0.84,
+    0.72
+   ]
+  },
+  "leaves": {
+   "albedo": "dry_decay_leaves_Diffuse.jpg",
+   "normal": "dry_decay_leaves_nor_gl.jpg",
+   "ao": "dry_decay_leaves_AO.jpg",
+   "height": "dry_decay_leaves_Displacement.jpg",
+   "green": "up",
+   "credit": "Dry Decay Leaves, Poly Haven, CC0, https://polyhaven.com/a/dry_decay_leaves",
+   "tint": [
+    1.3,
+    1.3,
+    1.3
+   ]
+  },
+  "moss": {
+   "albedo": "forrest_ground_01_Diffuse.jpg",
+   "normal": "forrest_ground_01_nor_gl.jpg",
+   "ao": "forrest_ground_01_AO.jpg",
+   "height": "forrest_ground_01_Displacement.jpg",
+   "green": "up",
+   "credit": "Forest Ground 01, Poly Haven, CC0, https://polyhaven.com/a/forrest_ground_01"
+  },
+  "grass": {
+   "albedo": "Grass004_2K-JPG_Color.jpg",
+   "normal": "Grass004_2K-JPG_NormalGL.jpg",
+   "ao": "Grass004_2K-JPG_AmbientOcclusion.jpg",
+   "height": "Grass004_2K-JPG_Displacement.jpg",
+   "green": "up",
+   "credit": "Grass004, ambientCG, CC0, https://ambientcg.com/a/Grass004",
+   "tint": [
+    0.9,
+    1.12,
+    1
+   ]
+  }
+ },
+ "bark": {
+  "oak": {
+   "albedo": "tree_bark_03_Diffuse.jpg",
+   "normal": "tree_bark_03_nor_gl.jpg",
+   "ao": "tree_bark_03_AO.jpg",
+   "height": "tree_bark_03_Displacement.jpg",
+   "green": "up",
+   "credit": "Tree Bark 03, Poly Haven, CC0, https://polyhaven.com/a/tree_bark_03"
+  },
+  "pine": {
+   "albedo": "pine_bark_Diffuse.jpg",
+   "normal": "pine_bark_nor_gl.jpg",
+   "ao": "pine_bark_AO.jpg",
+   "height": "pine_bark_Displacement.jpg",
+   "green": "up",
+   "credit": "Pine Bark, Poly Haven, CC0, https://polyhaven.com/a/pine_bark"
+  },
+  "birch": {
+   "albedo": "Bark009_2K-JPG_Color.jpg",
+   "normal": "Bark009_2K-JPG_NormalGL.jpg",
+   "ao": "Bark009_2K-JPG_AmbientOcclusion.jpg",
+   "height": "Bark009_2K-JPG_Displacement.jpg",
+   "green": "up",
+   "credit": "Bark009, ambientCG, CC0, https://ambientcg.com/a/Bark009"
+  },
+  "spruce": {
+   "albedo": "bark_willow_02_Diffuse.jpg",
+   "normal": "bark_willow_02_nor_gl.jpg",
+   "ao": "bark_willow_02_AO.jpg",
+   "height": "bark_willow_02_Displacement.jpg",
+   "green": "up",
+   "credit": "Bark Willow 02, Poly Haven, CC0, https://polyhaven.com/a/bark_willow_02"
+  },
+  "beech": {
+   "albedo": "Bark010_2K-JPG_Color.jpg",
+   "normal": "Bark010_2K-JPG_NormalGL.jpg",
+   "height": "Bark010_2K-JPG_Displacement.jpg",
+   "green": "up",
+   "credit": "Bark010, ambientCG, CC0, https://ambientcg.com/a/Bark010",
+   "saturation": 0.35
+  },
+  "maple": {
+   "albedo": "trident_maple_bark_Diffuse.jpg",
+   "normal": "trident_maple_bark_nor_gl.jpg",
+   "ao": "trident_maple_bark_AO.jpg",
+   "height": "trident_maple_bark_Displacement.jpg",
+   "green": "up",
+   "credit": "Trident Maple Bark, Poly Haven, CC0, https://polyhaven.com/a/trident_maple_bark"
+  }
+ }
+}

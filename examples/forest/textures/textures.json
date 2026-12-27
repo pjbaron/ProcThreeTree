@@ -1,0 +1,62 @@
+{
+ "ground": {
+  "needles": {
+   "mean": [
+    0.3329,
+    0.1958,
+    0.0915
+   ],
+   "credit": "Forest Ground 03, Poly Haven, CC0, https://polyhaven.com/a/forrest_ground_03"
+  },
+  "leaves": {
+   "mean": [
+    0.3162,
+    0.1362,
+    0.0611
+   ],
+   "credit": "Dry Decay Leaves, Poly Haven, CC0, https://polyhaven.com/a/dry_decay_leaves"
+  },
+  "moss": {
+   "mean": [
+    0.343,
+    0.2939,
+    0.1532
+   ],
+   "credit": "Forest Ground 01, Poly Haven, CC0, https://polyhaven.com/a/forrest_ground_01"
+  },
+  "grass": {
+   "mean": [
+    0.1087,
+    0.2182,
+    0.037
+   ],
+   "credit": "Grass004, ambientCG, CC0, https://ambientcg.com/a/Grass004"
+  }
+ },
+ "bark": {
+  "oak": {
+   "repeat": 1,
+   "credit": "Tree Bark 03, Poly Haven, CC0, https://polyhaven.com/a/tree_bark_03"
+  },
+  "pine": {
+   "repeat": 1,
+   "credit": "Pine Bark, Poly Haven, CC0, https://polyhaven.com/a/pine_bark"
+  },
+  "birch": {
+   "repeat": 1,
+   "credit": "Bark009, ambientCG, CC0, https://ambientcg.com/a/Bark009"
+  },
+  "spruce": {
+   "repeat": 1,
+   "credit": "Bark Willow 02, Poly Haven, CC0, https://polyhaven.com/a/bark_willow_02"
+  },
+  "beech": {
+   "repeat": 1,
+   "credit": "Bark010, ambientCG, CC0, https://ambientcg.com/a/Bark010"
+  },
+  "maple": {
+   "repeat": 1,
+   "credit": "Trident Maple Bark, Poly Haven, CC0, https://polyhaven.com/a/trident_maple_bark"
+  }
+ }
+}

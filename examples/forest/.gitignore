@@ -1,0 +1,6 @@
+out/
+downloads/
+my-textures/
+my-textures.json
+__pycache__/
+trees/*/wood_*
