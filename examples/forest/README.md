@@ -112,6 +112,30 @@ Grass blades and distant meadows take their colour from the average of your `gra
 
 Check the licence of your textures. Many shops, including Fab, let you use textures in a project but do not let you give away the files. A public repository gives them away.
 
+## Film it
+
+Film mode plays a planned camera move with no panel on screen. It adds sunbeams, and you can choose the position of the sun. Three examples:
+
+```
+?film=fly&x=-3218&z=2513&deg=18&len=2200&sec=110&sun=110,24&beams=0&fill=1.3&exposure=1.35&pan=9&bias=0.72
+?film=walk&x=1132&z=-900&deg=55&len=112&sec=80&sun=325,24&beams=.2&fill=1.4&exposure=1.3&pan=24
+?film=walk&x=1970&z=707&deg=262&len=160&sec=110&sun=300,36&beams=.6&fill=1.4&exposure=1.3&bias=0.78
+```
+
+Add one to the address, wait until the first picture appears, then run `film.run()` in the browser console. `film.still(20)` shows the picture at 20 seconds.
+
+| Setting | Meaning |
+|---|---|
+| `film` | `fly` over the trees, or `walk`, which steers around trunks and bushes |
+| `x`, `z`, `deg` | Start and heading. 0 looks along -z, 90 along +x |
+| `len`, `sec` | Metres and seconds |
+| `sun` | Heading and height of the sun in degrees. Low sun is warmer. Also works without `film` |
+| `beams` | Strength of the sunbeams. 0 is faster |
+| `fill` | Brightness of the shade |
+| `exposure`, `pan`, `pitch`, `fov`, `clear` | Brightness, degrees of looking from side to side, tilt, field of view, metres above the trees |
+| `bias` | Tree detail. Lower is faster |
+| `scale` | 1.4 draws at 1.4 times the size of the window, then scales down. Sharper and slower |
+
 ## Rebuild the tree meshes
 
 `trees/` holds the simplified bark and branches. Rebuild them when TreeGen changes how it grows these trees, or to use another seed. You need a copy of [decimate](https://github.com/pjbaron/decimate) and `pip install numpy scipy`.
@@ -148,6 +172,7 @@ This uses Chrome. To use another Chromium, set `CHROME` to its path. It compares
 | `forest_world.js` | Terrain, species regions, meadows, plant positions and flight path |
 | `sky.js` | Sky, clouds, cloud shadows and haze |
 | `grass.js` | Grass blades and flowers |
+| `film.js` | Film mode: camera path, sunbeams and finishing |
 | `plants.js` | Bracken and foxglove models |
 | `crowns.js` | Distant treetops |
 | `tiers.mjs`, `export_wood.mjs`, `decimate_wood.py` | Tree tiers |

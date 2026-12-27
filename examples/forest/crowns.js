@@ -4,7 +4,7 @@ import { cloudPars } from './sky.js'
 
 export const CROWNS = 2800,
   CROWN_FADE = 400 // metres
-export function crownMaterial({ lightUniforms, haze, from, edge }) {
+export function crownMaterial({ sunGlsl, skyGlsl, lightUniforms, haze, from, edge }) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
     uniforms: { ...lightUniforms },
@@ -33,7 +33,7 @@ void main() {
   float bulge = sqrt(max(0., 1. - dot(at, at) * .8));
   vec3 n = conifer > .5 ? normalize(right * at.x * 1.6 + vec3(0., .45, 0.) + facing * .8) : normalize(right * at.x + vec3(0., at.y, 0.) + facing * bulge);
   float sun = smoothstep(-.6, .9, dot(n, uSun)) * smoothstep(.0, .75, up) * cloudLight(base, uSun);
-  vec3 colour = look * mix(vec3(.23, .28, .35), vec3(1.12, 1.05, .93), sun) * mix(.4, 1., up);
+  vec3 colour = look * mix(${skyGlsl}, ${sunGlsl}, sun) * mix(.4, 1., up);
   gl_FragColor = vec4(mix(vec3(dot(colour, vec3(.2126, .7152, .0722))), colour, .8), 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

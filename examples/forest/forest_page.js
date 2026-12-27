@@ -18,6 +18,7 @@ import {
 import { CLOUD_PERIOD, cloudPars, createSky, hazeFragment, skyUniforms } from './sky.js'
 import { GRASS, createGrass } from './grass.js'
 import { PLANTS, paintLeaf, plantMaterial } from './plants.js'
+import { createFinish, planPath } from './film.js'
 import { CROWNS, CROWN_FADE, crownMaterial, crownMesh } from './crowns.js'
 
 const q = new URLSearchParams(location.search),
@@ -59,9 +60,31 @@ const renderer = new T.WebGLRenderer({
 })
 document.body.prepend(renderer.domElement)
 const scene = new T.Scene()
-lights(scene)
+const { sun: sunLamp } = lights(scene)
 const camera = new T.PerspectiveCamera(50, 1, 0.4, FAR * 1.1)
+// ?sun=heading,height in degrees. A heading of 0 is along -z. Low sun is warmer.
 const sunward = new T.Vector3(-6, 10, 5).normalize()
+let sunColour = [1.12, 1.05, 0.93]
+if (q.has('sun')) {
+  const [heading, height] = q
+    .get('sun')
+    .split(',')
+    .map((v) => (+v * Math.PI) / 180)
+  if (!(height > 0.17 && height < 1.57))
+    throw Error('sun needs a heading and a height from 10 to 89 degrees')
+  sunward.set(
+    Math.sin(heading) * Math.cos(height),
+    Math.sin(height),
+    -Math.cos(heading) * Math.cos(height),
+  )
+  sunLamp.position.copy(sunward).multiplyScalar(12)
+  const low = Math.max(0, Math.min(1, (0.85 - height) / 0.6))
+  sunColour = [1.12 + 0.3 * low, 1.05 + 0.02 * low, 0.93 - 0.25 * low]
+}
+// ?fill=1.5 makes the shade 1.5 times as bright.
+const skyGlsl = `vec3(${[0.23, 0.28, 0.35].map((v) => (v * +(q.get('fill') ?? 1)).toFixed(3)).join(', ')})`
+const SUN_TINT = [1.12, 1.05, 0.93].map((v, i) => sunColour[i] / v)
+const sunGlsl = `vec3(${sunColour.map((v) => v.toFixed(3)).join(', ')})`
 const sky = createSky(FAR * 0.9, sunward),
   haze = hazeFragment(camera.near, camera.far)
 scene.add(sky)
@@ -115,7 +138,7 @@ float sunAt(vec3 world, float away, float soft) {
   return mix(lit / 9., soft, blend);
 }
 // Shaded parts keep the light of the sky, which is bluer than the sun.
-vec3 lightColour(float sun, float open) { return mix(vec3(.23, .28, .35), vec3(1.12, 1.05, .93), sun) * open; }
+vec3 lightColour(float sun, float open) { return mix(${skyGlsl}, ${sunGlsl}, sun) * open; }
 `
 
 // aLod = fade, tier, shade. fade 0..1: arriving, keeps noise < fade. fade 2..3: leaving, keeps noise >= fade - 2.
@@ -652,7 +675,9 @@ canopy.onBeforeCompile = (shader) => {
     )
     .replace(
       '#include <project_vertex>',
-      `#include <project_vertex>\n vAt = position; vWorld = (modelMatrix * vec4(position, 1.)).xyz; vFar = length(mvPosition.xyz);\n vSunk = color.a * (1. - smoothstep(${(CROWNS - CROWN_FADE).toFixed(1)}, ${CROWNS.toFixed(1)}, vFar));\n mvPosition = viewMatrix * vec4(vWorld - vec3(0., 6. * vSunk, 0.), 1.); gl_Position = projectionMatrix * mvPosition;`,
+      `#include <project_vertex>\n vAt = position; vWorld = (modelMatrix * vec4(position, 1.)).xyz; vFar = length(mvPosition.xyz);\n vSunk = color.a * (1. - smoothstep(${(CROWNS - CROWN_FADE).toFixed(1)}, ${CROWNS.toFixed(1)}, vFar));\n mvPosition = viewMatrix * vec4(vWorld - vec3(0., 6. * vSunk, 0.), 1.); gl_Position = projectionMatrix * mvPosition;
+ // In meadows it lies on the near ground. Its depth is moved 2.5% closer there, so it always covers it.
+ vec4 closer = projectionMatrix * vec4(mvPosition.xyz * (1. - .025 * (1. - color.a)), 1.); gl_Position.z = closer.z / closer.w * gl_Position.w;`,
     )
   // Same dither as the trees, so a pixel shows either the last trees or the canopy.
   shader.fragmentShader = shader.fragmentShader
@@ -726,11 +751,12 @@ function* buildTile(tx, tz, size, seg, material, distant) {
       pos[k + 2] = j * step
       if (distant) {
         const p = species[speciesAt(x, z, dirs.length)],
-          light = 0.9 * (0.55 + 0.55 * v.dot(sunward))
+          light = 0.9 * (0.35 + 0.8 * Math.max(0, v.dot(sunward)))
         const trees = cover(x, z)
         pos[k + 1] += p.top * 0.85 * trees
         for (let c = 0; c < 3; c++)
-          col[q + c] = light * (p.colour[c] * CANOPY_LIGHT * trees + MEADOW[c] * (1 - trees))
+          col[q + c] =
+            light * SUN_TINT[c] * (p.colour[c] * CANOPY_LIGHT * trees + MEADOW[c] * (1 - trees))
         col[q + 3] = trees
       } else {
         const conifers = (cone[o - w - 1] + cone[o - w + 1] + cone[o + w - 1] + cone[o + w + 1]) / 4
@@ -757,7 +783,7 @@ const nearTiles = new Map(),
   undergrowth = new Map(),
   crownTiles = new Map()
 const CROWN_TILE = 384,
-  crownLook = crownMaterial({ lightUniforms, haze, from: VIEW, edge: EDGE })
+  crownLook = crownMaterial({ sunGlsl, skyGlsl, lightUniforms, haze, from: VIEW, edge: EDGE })
 function* buildCrowns(tx, tz) {
   const n = CROWN_TILE / CHUNK,
     trees = []
@@ -924,21 +950,28 @@ const REBASE = (430 * Math.PI * 2) / 0.33
 const eye = { x: 0, y: 0, z: 0 }
 let originZ = 0,
   heightAt
+const EXPOSURE = +(q.get('exposure') ?? 0.95),
+  ROOF = +(q.get('adapt') ?? 1)
+let film = null,
+  picture = null
 function moveCamera(dt) {
-  if (state.run) {
+  const pose = film?.at(state.time)
+  if (film) state.time += dt
+  else if (state.run) {
     state.s += (state.speed * dt) / Math.hypot(1, pathSlope(state.s))
     state.time += dt
   }
   const s = state.s
-  eye.x = pathX(s)
-  eye.z = -s
+  eye.x = pose ? pose.x : pathX(s)
+  eye.z = pose ? pose.z : -s
   let clock = performance.now()
   stream(eye.x, eye.z)
   spent.stream += performance.now() - clock
-  eye.y = state.walk ? ground(eye.x, eye.z) + 1.8 : heightAt(s) + state.clear
+  eye.y = pose ? pose.y : state.walk ? ground(eye.x, eye.z) + 1.8 : heightAt(s) + state.clear
   originZ = Math.round(eye.z / REBASE) * REBASE
   camera.position.set(eye.x, eye.y, eye.z - originZ)
   camera.rotation.set(state.pitch, -Math.atan(pathSlope(s)) + state.yaw, 0, 'YXZ')
+  if (pose) camera.rotation.set(pose.pitch, pose.yaw, 0, 'YXZ')
   // Under the canopy the eye adapts, over about a second.
   let roof = 0
   if (state.walk)
@@ -951,7 +984,7 @@ function moveCamera(dt) {
       [0, -20],
     ])
       roof += cover(eye.x + u, eye.z + w) / 6
-  const exposure = 0.95 + 2.65 * roof * roof
+  const exposure = EXPOSURE + 2.65 * ROOF * roof * roof
   renderer.toneMappingExposure +=
     (exposure - renderer.toneMappingExposure) * (dt ? Math.min(1, dt * 2.5) : 1)
   const drift = state.time * 7
@@ -1002,7 +1035,7 @@ void main() {
   at = position.xz; strength = info.w;
   // Longer along the sun, by the slant of the light.
   foot = shape.y < 0. ? 1. : 0.;
-  vec2 p = foot > 0. ? at * shape.x : away * (at.x * shape.x * 1.27 + shape.y) + vec2(-away.y, away.x) * at.y * shape.x;
+  vec2 p = foot > 0. ? at * shape.x : away * (at.x * shape.x * ${(1 / sunward.y).toFixed(3)} + shape.y) + vec2(-away.y, away.x) * at.y * shape.x;
   vec4 v = viewMatrix * vec4(info.xyz + vec3(p.x, dot(p, shape.zw), p.y), 1.);
   v.xyz *= foot > 0. ? .988 : .992;   // towards the eye, clear of the ground, without moving on screen
   gl_Position = projectionMatrix * v;
@@ -1023,6 +1056,7 @@ const FOOT = 160 // metres
 const uGrassWind = { value: 0 },
   uGrassMean = { value: new T.Vector3() },
   grass = createGrass(scene, { mean: uGrassMean, lightUniforms, lightPars, haze, wind: uGrassWind })
+const SLANT = Math.hypot(sunward.x, sunward.z) / sunward.y // length of a shadow per metre of height
 function putBlob(p, t, d) {
   if (p.flat) return
   if (p.foot && d < FOOT) addBlob(t, 0.04, Math.min(1, (FOOT - d) / 40), p.foot * t.scale * 3.2, -1)
@@ -1031,7 +1065,7 @@ function putBlob(p, t, d) {
     Math.min(1, (p.view - d) / p.edge) *
     (state.bare ? 0.4 : 1)
   if (strength <= 0) return
-  addBlob(t, 0.35, strength, p.wide * t.scale, p.crownY * t.scale * 0.78)
+  addBlob(t, 0.35, strength, p.wide * t.scale, p.crownY * t.scale * SLANT)
 }
 function addBlob(t, lift, strength, radius, shift) {
   if (blobs.count === FARCAP) throw Error('More than ' + FARCAP + ' blob shadows')
@@ -1254,6 +1288,7 @@ function resize(w = innerWidth, h = innerHeight) {
   renderer.setSize(w, h)
   camera.aspect = w / h
   camera.updateProjectionMatrix()
+  picture?.resize(w, h)
 }
 
 function restart() {
@@ -1655,6 +1690,92 @@ async function check(post) {
   await post('/result', JSON.stringify(out))
 }
 
+// Ready when globalThis.film exists. film.still(seconds) draws one picture, film.run(from, to) plays it.
+async function startFilm() {
+  document.body.style.cursor = 'none'
+  $('hud').hidden = true
+  // The path is planned before its undergrowth has been streamed in.
+  const planned = new Map()
+  const plantsNear = (x, z, r) => {
+    const found = []
+    for (let cz = Math.floor((z - r) / CHUNK); cz <= Math.floor((z + r) / CHUNK); cz++)
+      for (let cx = Math.floor((x - r) / CHUNK); cx <= Math.floor((x + r) / CHUNK); cx++) {
+        const k = chunkKey(cx, cz)
+        if (!planned.has(k)) planned.set(k, chunkUndergrowth(cx, cz, species, kinds))
+        found.push(...planned.get(k))
+      }
+    return found
+  }
+  film = planPath(q, treesNear, plantsNear, (t) => (species[t.s].flat ? 0.75 : 3 * t.scale))
+  Object.assign(state, { walk: !film.fly, bias: +(q.get('bias') ?? 1), fadeTime: 0.8 })
+  camera.fov = +(q.get('fov') ?? 50)
+  picture = createFinish(renderer, camera, lightUniforms, {
+    beams: +(q.get('beams') ?? 0.6),
+    scale: +(q.get('scale') ?? 1),
+    warm: [1, 0.86, 0.62],
+  })
+  resize()
+  const still = (t) => {
+    state.time = t
+    resetTiers = true
+    moveCamera(0)
+    updateTrees(0)
+    picture.render(scene)
+  }
+  // Draw every tier once, so none is uploaded during the shot.
+  still(0)
+  for (const b of batches)
+    for (const m of b.meshes) {
+      b.matrix.array.set([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1e4, 0, 1])
+      b.matrix.needsUpdate = true
+      m.count = 1
+      m.visible = true
+    }
+  picture.render(scene)
+  still(0)
+  // The number of the step in 16 black or white blocks along the bottom edge, for checking a recording for missed frames.
+  const mark = (step) => {
+    renderer.setScissorTest(true)
+    for (let bit = 0; bit < 16; bit++) {
+      renderer.setScissor(bit * 24, 0, 24, 12)
+      renderer.setClearColor((step >> bit) & 1 ? 0xffffff : 0, 1)
+      renderer.clear()
+    }
+    renderer.setScissorTest(false)
+    renderer.setClearColor(0, 0)
+  }
+  globalThis.film = {
+    seconds: film.seconds,
+    closest: film.closest,
+    still,
+    // Plays in real time. The browser's timestamps can follow another screen, so the steps are evened out to 1/60 s
+    // and pulled gently towards the real clock. After a missed frame the picture jumps to where it should be.
+    run: (from = 0, to = film.seconds, numbered = false) =>
+      new Promise((done) => {
+        const log = { gaps: [], jumps: 0, drift: 0 }
+        let before = 0,
+          begun = 0
+        const frame = (now) => {
+          requestAnimationFrame(state.time < to ? frame : () => done(log))
+          begun ||= now
+          const late = from + (now - begun) / 1000 - state.time - 1 / 60 // seconds behind the real clock after this step
+          const jump = Math.abs(late) > 0.022
+          if (jump) log.jumps++
+          log.drift = Math.max(log.drift, Math.abs(late))
+          const dt = Math.max(1e-6, 1 / 60 + (jump ? late : late * 0.03))
+          if (before) log.gaps.push(now - before)
+          before = now
+          moveCamera(dt)
+          updateTrees(dt)
+          picture.render(scene)
+          if (numbered) mark(log.gaps.length + 1)
+        }
+        still(from)
+        requestAnimationFrame(frame)
+      }),
+  }
+}
+
 async function start() {
   resize()
   addEventListener('resize', () => resize())
@@ -1674,6 +1795,7 @@ async function start() {
   }
   await loadGround()
   heightAt = canopyPath(treesNear)
+  if (q.has('film')) return startFilm()
   // Upload every tier now. Otherwise the first use of each one stalls the flight.
   // ?s=metres starts further along the path, ?walk starts on the ground.
   if (q.has('s')) state.s = +q.get('s')
